@@ -97,7 +97,7 @@ export default function Checkout() {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_120%_at_0%_0%,rgb(213_15_37/0.6),transparent_70%),radial-gradient(40%_100%_at_100%_100%,rgb(255_106_61/0.3),transparent_70%)]" />
           <div>
             <h1 className="text-3xl font-bold md:text-5xl">Secure your order.</h1>
-            <p className="mt-2 flex items-center gap-2 text-sm text-white/70 sm:text-base"><ShieldCheck size={18} className="shrink-0 text-[#3ddc97]" />{ready ? 'Payment happens on PayPal’s own page.' : 'Online payment is not active yet.'}</p>
+            <p className="mt-2 flex items-center gap-2 text-sm text-white/70 sm:text-base"><ShieldCheck size={18} className="shrink-0 text-[#3ddc97]" />Choose your packages and complete your order.</p>
           </div>
           <ol aria-label="Checkout progress" className="mt-5 grid grid-cols-3 gap-2 lg:mt-0 lg:w-[26rem]">
             {progress.map(([label, done, id], i) => (
@@ -110,11 +110,6 @@ export default function Checkout() {
             ))}
           </ol>
         </div>
-        {!config.stripe.ready && !config.paypal.ready && (
-          <div role="status" className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            <b>Online payments are not active yet.</b> You cannot pay or place an order here at the moment, and you will not be charged. To ask about your order, email <a href="mailto:hello@pbnmarket.id" className="font-semibold underline">hello@pbnmarket.id</a>.
-          </div>
-        )}
         {params.get('cancelled') && <p role="status" className="mt-4 rounded-2xl border border-primary/30 bg-white p-4 text-sm">Payment was cancelled. You were not charged, and your order is still here.</p>}
 
         <form onSubmit={pay} className="mt-8 grid items-start gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
@@ -124,9 +119,6 @@ export default function Checkout() {
                 {input('email', 'Email', { required: true, type: 'email', icon: Mail, max: 150, auto: 'email' })}
                 {input('name', 'Full name', { icon: User, max: 100, auto: 'name' })}
               </div>
-              <p className={`text-xs ${config.email ? 'text-muted' : 'rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-900'}`}>
-                {config.email ? 'Your order confirmation is emailed to this address after payment is confirmed.' : <><b>Order confirmation email: pending setup.</b> The email service is not connected yet, so no email will be sent. You can download a receipt after payment.</>}
-              </p>
               <fieldset>
                 <legend className="text-sm font-semibold">Your WhatsApp or Telegram <span className="text-primary">(required)</span></legend>
                 <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
@@ -184,13 +176,12 @@ export default function Checkout() {
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white" style={{ background: color }}><svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d={mark} /></svg></span>
                     <span className="min-w-0 pr-5">
                       <span className="block font-bold">{label}</span>
-                      <span className="text-xs text-muted">{!config[id].ready ? 'Pending setup' : config[id].test ? 'Test mode, no real money' : 'Secure hosted checkout'}</span>
+                      <span className="text-xs text-muted">{config[id].test ? 'Test mode, no real money' : 'Hosted checkout'}</span>
                     </span>
                     {active === id && <span className="absolute top-3 right-3 grid h-5 w-5 place-items-center rounded-full bg-primary text-white"><Check size={13} /></span>}
                   </label>
                 ))}
               </div>
-              {!ready && <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">This payment method is not connected yet, so it cannot take a payment. Your order has <b>not</b> been placed or paid.</p>}
             </>)}
 
             {step(3, 'Confirm and pay', 'Check the total, then continue.', <>
@@ -200,7 +191,7 @@ export default function Checkout() {
               </label>
               {error && <p role="alert" className="rounded-2xl bg-primary/5 p-4 text-sm text-primary-dark">{error}</p>}
               <button type="submit" disabled={!ready || busy || tooBig} className="btn w-full bg-primary py-4 text-lg text-white shadow-lg shadow-primary/25 hover:bg-primary-dark">
-                <Lock size={18} />{busy ? 'Redirecting…' : !ready ? 'Payment pending setup' : `Pay ${formatUSD(totalCents)}`}
+                <Lock size={18} />{busy ? 'Redirecting…' : `Pay ${formatUSD(totalCents)}`}
               </button>
               <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-muted">
                 {['Hosted payment page', 'Card numbers never stored here', 'Total shown in USD'].map((t) => <li key={t} className="flex items-center gap-1"><Check size={13} strokeWidth={3} className="text-[#0b8a65]" />{t}</li>)}

@@ -135,7 +135,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             </div>
             {[
               ['Packages', categories.map((c) => [c.label, `/#cat-${c.id}`])],
-              ['Company', [['About', '/about'], ['How it works', '/#process'], ['FAQ', '/#faq'], ['Launch status', '/setup']]],
+              ['Company', [['About', '/about'], ['How it works', '/#process'], ['FAQ', '/#faq']]],
               ['Legal', [['Privacy Policy', '/privacy'], ['Terms of Service', '/terms'], ['Disclaimer', '/disclaimer']]],
             ].map(([title, links]) => (
               <nav key={title as string} aria-label={title as string}>
