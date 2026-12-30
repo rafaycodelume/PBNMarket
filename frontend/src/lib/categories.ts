@@ -4,7 +4,7 @@ const list = [
   { id: 'outreach', label: 'Guest posts', title: 'Editorial outreach', text: 'Human-written contextual articles with monthly organic traffic tiers.' },
   { id: 'pbn', label: 'PBN links', title: 'PBN links', text: 'Homepage, sidebar and sticky placements on .COM, .NET and .ORG.' },
   { id: 'id', label: '.ID links', title: 'Indonesian .ID links', text: 'Geo-targeted placements on Indonesian domains.' },
-  { id: 'edu', label: 'EDU links', title: 'Academic EDU links', text: 'Placements on educational domains.' },
+  { id: 'edu', label: 'EDU / GOV links', title: 'EDU and GOV links', text: 'Placements on educational and government domains.' },
   { id: 'bundle', label: 'Bundles & agency', title: 'Campaign bundles and agency', text: 'Mixed link tiers for full campaigns and multi-client teams.' },
 ] as const
 
