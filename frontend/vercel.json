@@ -3,5 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
-  "installCommand": "npm install --ignore-scripts"
+  "installCommand": "npm install --ignore-scripts",
+  "rewrites": [
+    {
+      "destination": "https://pbnmarket.onrender.com/api/:path*",
+      "source": "/api/:path*"
+    }
+  ]
 }
