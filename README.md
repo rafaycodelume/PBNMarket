@@ -29,7 +29,7 @@ Open http://localhost:3000. The frontend forwards API requests to port 5000 duri
 
 Run `npm run build` in frontend, then run `npm start` in backend. The backend serves the exported frontend from `frontend/out` and listens on port 5000 by default. Set PORT to use another port.
 
-The API uses PostgreSQL. Set DATABASE_URL to the PostgreSQL connection string in the backend environment. The application creates its tables and indexes on first connection. PayPal must also be configured for online checkout. Stripe is disabled in the checkout and its API route is not mounted. Payment is unavailable until PayPal is configured.
+The API uses PostgreSQL. Set DATABASE_URL to the PostgreSQL connection string in the backend environment. The application creates its tables and indexes on first connection. Configure Stripe, PayPal, or both for online checkout. Stripe uses STRIPE_SECRET_KEY. PayPal uses PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET and PAYPAL_ENV. Set SITE_URL to the public website URL.
 
 The previous local website is retained in `.previous-site/` for recovery.
 

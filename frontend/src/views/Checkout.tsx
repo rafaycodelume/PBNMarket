@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from '@/lib/router'
 import { Anchor, Check, Link2, Lock, Mail, Minus, Plus, ShieldCheck, Trash2, User, type LucideIcon } from 'lucide-react'
 import { PACKAGES, contactError, MAX_TARGETS, formatUSD, priceOrder, MAX_ORDER_CENTS, MAX_QTY } from '@/lib/catalog'
-import { siPaypal } from 'simple-icons'
+import { siPaypal, siStripe } from 'simple-icons'
 import { looks } from '@/components/PackageCard'
 import { channels, Logo } from '@/components/ContactWidget'
 import { useStore } from '@/lib/store'
@@ -18,7 +18,7 @@ export default function Checkout() {
   const [targets, setTargets] = useState([{ id: 0, url: '', keyword: '' }])
   const nextId = useRef(1)
   const editTarget = (id: number, key: 'url' | 'keyword', value: string) => setTargets((list) => list.map((t) => (t.id === id ? { ...t, [key]: value } : t)))
-  const [method, setMethod] = useState<'paypal'>('paypal')
+  const [method, setMethod] = useState<'stripe' | 'paypal'>('paypal')
   const [agree, setAgree] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -35,7 +35,7 @@ export default function Checkout() {
 
   const { lines, totalCents } = priceOrder(items)
   const tooBig = totalCents > MAX_ORDER_CENTS
-  const active = method
+  const active = config[method].ready ? method : config.paypal.ready ? 'paypal' : config.stripe.ready ? 'stripe' : method
   const ready = config[active].ready
 
   async function pay(e: FormEvent) {
@@ -170,7 +170,7 @@ export default function Checkout() {
 
             {step(2, 'Payment method', 'You will pay on the provider’s hosted page.', <>
               <div className="grid gap-3 sm:grid-cols-2">
-                {([['paypal', 'PayPal', siPaypal.path, '#003087']] as const).map(([id, label, mark, color]) => (
+                {([['stripe', 'Card via Stripe', siStripe.path, '#635bff'], ['paypal', 'PayPal', siPaypal.path, '#003087']] as const).map(([id, label, mark, color]) => (
                   <label key={id} className={`relative flex cursor-pointer items-center gap-4 rounded-2xl border-2 p-4 transition ${active === id ? 'border-primary bg-primary/5 shadow-lg shadow-primary/10' : 'border-line hover:-translate-y-0.5 hover:border-ink/30'}`}>
                     <input type="radio" name="method" className="sr-only" checked={active === id} onChange={() => setMethod(id)} />
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white" style={{ background: color }}><svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true"><path d={mark} /></svg></span>
