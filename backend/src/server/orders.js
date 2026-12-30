@@ -26,13 +26,9 @@ export async function findOrder(provider, column, value) {
 
 async function markPaid(provider, providerId, { paymentId, test, refundedCents, totalCents }) {
   const { orders } = await collections()
-  await orders.updateOne({ provider, provider_id: providerId, total_cents: totalCents }, [{ $set: {
-    payment_id: { $literal: paymentId },
-    test,
-    refunded_cents: refundedCents,
-    paid_at: { $ifNull: ['$paid_at', '$$NOW'] },
-    status: { $cond: [{ $gte: [refundedCents, '$total_cents'] }, 'refunded', { $cond: [{ $gt: [refundedCents, 0] }, 'partially_refunded', 'paid'] }] },
-  } }])
+  await orders.markPaid({ provider, provider_id: providerId, total_cents: totalCents }, {
+    payment_id: paymentId, test, refunded_cents: refundedCents, status: paidStatus(refundedCents, totalCents),
+  })
   const order = await orders.findOne({ provider, provider_id: providerId })
   if (order) await sendOrderEmail(order.ref)
 }

@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   if (!adminConfigured() || !dbReady()) {
     return res.status(503).json({ error: 'setup', missing: [
-      !dbReady() && 'MONGODB_URI',
+      !dbReady() && 'DATABASE_URL',
       (process.env.ADMIN_PASSWORD || '').length < 12 && 'ADMIN_PASSWORD (at least 12 characters)',
       (process.env.ADMIN_SESSION_SECRET || '').length < 32 && 'ADMIN_SESSION_SECRET (at least 32 random characters)',
     ].filter(Boolean) })
@@ -69,23 +69,14 @@ export default async function handler(req, res) {
     const match = { $regex: search, $options: 'i' }
     const filter = search ? { ...view, $or: [{ ref: match }, { 'customer.name': match }, { 'customer.email': match }] } : view
     const { orders } = await collections()
-    const [list, total, [stats]] = await Promise.all([
-      orders.find(filter, { projection: { _id: 0 } }).sort({ created_at: -1 }).skip(page * PAGE).limit(PAGE).toArray(),
+    const [list, total, stats] = await Promise.all([
+      orders.list(filter, page * PAGE, PAGE),
       orders.countDocuments(filter),
-      orders.aggregate([
-        { $match: VIEWS.orders },
-        { $group: {
-          _id: null,
-          orders: { $sum: 1 },
-          revenue: { $sum: { $subtract: ['$total_cents', '$refunded_cents'] } },
-          emails: { $addToSet: { $toLower: '$customer.email' } },
-          open: { $sum: { $cond: [{ $and: [{ $ne: ['$fulfilment', 'completed'] }, { $ne: ['$status', 'refunded'] }] }, 1, 0] } },
-        } },
-      ]).toArray(),
+      orders.stats(),
     ])
-    res.status(200).json({ orders: list, total, pageSize: PAGE, stats: { orders: stats?.orders ?? 0, revenue: stats?.revenue ?? 0, customers: stats?.emails.length ?? 0, open: stats?.open ?? 0 } })
+    res.status(200).json({ orders: list, total, pageSize: PAGE, stats })
   } catch (e) {
     console.error('Admin API error', e.message)
-    res.status(500).json({ error: 'The database could not be reached. Check MONGODB_URI.' })
+    res.status(500).json({ error: 'The database could not be reached. Check DATABASE_URL.' })
   }
 }
