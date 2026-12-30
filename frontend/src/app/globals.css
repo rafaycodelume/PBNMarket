@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --container-site: 1332px; /* 1300px of content plus 16px side padding */
+  --color-primary: #d50f25;
+  --color-primary-dark: #ad0a1d;
+  --color-blush: #f5f5f7;
+  --color-paper: #ffffff;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #e5e5ea;
+  --font-display: 'Google Sans', 'Segoe UI', sans-serif;
+  --font-sans: 'Google Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'Google Sans', 'Segoe UI', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+@utility field {
+  width: 100%; border-radius: 0.75rem; border: 1px solid var(--color-line); background: white; padding: 0.7rem 0.9rem;
+}
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px; padding: 0.75rem 1.25rem; font-weight: 600; cursor: pointer; transition: all .15s;
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+@utility hero-glow {
+  background:
+    radial-gradient(60% 70% at 85% 20%, rgb(213 15 37 / .14), transparent 70%),
+    radial-gradient(45% 60% at 5% 90%, rgb(255 122 69 / .12), transparent 70%),
+    #fafafa;
+}
+
+@media (max-width: 639px) {
+  input.field, textarea.field { font-size: 16px; } /* stops iOS zooming on focus */
+}

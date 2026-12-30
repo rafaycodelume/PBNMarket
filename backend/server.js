@@ -1,12 +1,21 @@
-import express from "express"
-import cors from "cors"
-import dotenv from "dotenv"
-dotenv.config()
+import 'dotenv/config'
+import express from 'express'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import admin from './src/server/handlers/admin.js'
+import config from './src/server/handlers/config.js'
+import paypal from './src/server/handlers/paypal.js'
+import webhook from './src/server/handlers/webhook.js'
 
 const app = express()
-app.use(cors())
-app.use(express.json())
+const root = path.dirname(fileURLToPath(import.meta.url))
+app.use(express.json({ limit: '1mb' }))
+app.get('/api/config', config)
+app.all('/api/admin', admin)
+app.all('/api/paypal', paypal)
+app.all('/api/webhook', webhook)
 
-app.get("/", (req, res) => res.send("PBNMarket API Running"))
-
-app.listen(5000, () => console.log("Backend running on 5000"))
+const frontend = path.resolve(root, '../frontend/out')
+app.use(express.static(frontend, { extensions: ['html'] }))
+app.use((req, res) => res.status(404).sendFile(path.join(frontend, '404.html')))
+app.listen(process.env.PORT || 5000, () => console.log('PBN Market backend listening on port ' + (process.env.PORT || 5000)))
