@@ -45,7 +45,7 @@ export default function Home() {
       <section className="hero-glow overflow-hidden border-b border-line">
         <div className="mx-auto grid max-w-site items-center gap-9 px-4 lg:gap-14 pt-6 pb-10 md:pt-10 md:pb-24 lg:grid-cols-[1.15fr_1fr]">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium shadow-sm"><img src="/logo.svg" alt="" className="h-5 w-5" />PBN and SEO link services</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium shadow-sm"><img src="/logo.png" alt="" className="h-5 w-5" />PBN and SEO link services</p>
             <h1 className="mt-6 text-[2.75rem] leading-[1.06] font-bold sm:text-5xl md:text-7xl xl:text-8xl">Authority links.<br /><span className="bg-gradient-to-r from-primary to-[#ff6a3d] bg-clip-text text-transparent">Clear pricing.</span></h1>
             <p className="mt-4 max-w-xl text-base text-muted sm:mt-6 sm:text-lg md:text-xl">PBN posts, editorial guest posts, .ID and EDU placements, with listed turnaround and a live total before you pay.</p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">

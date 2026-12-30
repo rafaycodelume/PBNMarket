@@ -66,7 +66,7 @@ export default function Admin() {
   if (state.kind !== 'ready') return (
     <main className="grid min-h-screen place-items-center bg-blush p-4">
       <div className={`${card} w-full max-w-md`}>
-        <img src="/logo.svg" alt="" className="h-12 w-12" />
+        <img src="/logo.png" alt="" className="h-12 w-12" />
         <h1 className="mt-4 text-2xl font-bold">PBN Market admin</h1>
         {state.kind === 'loading' && <p className="mt-2 text-muted">Loading…</p>}
         {state.kind === 'error' && <><p role="alert" className="mt-2 text-muted">{state.message}</p><button className="btn mt-4 bg-ink text-white" onClick={load}>Try again</button></>}
@@ -95,7 +95,7 @@ export default function Admin() {
     <main className="min-h-screen bg-blush">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-4 py-3">
-          <h1 className="flex items-center gap-2 text-lg font-bold"><img src="/logo.svg" alt="" className="h-8 w-8" />Admin</h1>
+          <h1 className="flex items-center gap-2 text-lg font-bold"><img src="/logo.png" alt="" className="h-8 w-8" />Admin</h1>
           <div className="flex gap-2">
             <button className="btn border border-line !py-2 text-sm" onClick={load}><RefreshCw size={15} />Refresh</button>
             <button className="btn bg-ink !py-2 text-sm text-white" onClick={async () => { await post({ action: 'logout' }); setState({ kind: 'login' }) }}><LogOut size={15} />Sign out</button>

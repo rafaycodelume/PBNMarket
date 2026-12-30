@@ -6,7 +6,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'PBN Market — PBN, Guest Post and SEO Link Services',
   description: 'PBN, guest post, .ID and EDU link packages with per-unit pricing.',
-  icons: { icon: '/logo.svg' },
+  icons: { icon: '/logo.png' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

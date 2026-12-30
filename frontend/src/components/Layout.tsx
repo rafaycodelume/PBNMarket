@@ -13,7 +13,7 @@ function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className={`group flex items-center gap-2 text-xl font-bold tracking-tight ${light ? 'text-white' : ''}`}>
       <span className={`grid h-10 w-10 place-items-center rounded-2xl transition group-hover:-rotate-6 ${light ? 'bg-white' : 'bg-primary/10'}`}>
-        <img src="/logo.svg" alt="" width="32" height="32" className="h-8 w-8" />
+        <img src="/logo.png" alt="" width="32" height="32" className="h-8 w-8" />
       </span>
       <span>PBN<span className={light ? 'text-[#ff6b72]' : 'text-primary'}>Market</span></span>
     </Link>
