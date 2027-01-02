@@ -41,7 +41,7 @@ function CategoryLinks({ onPick }: { onPick: () => void }) {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const { items, config } = useStore()
+  const { items } = useStore()
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 50)
@@ -65,13 +65,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, [])
   const total = items.length ? priceOrder(items).totalCents : 0
   const navLink = (to: string) => `rounded-full px-3.5 py-2 transition ${pathname === to ? 'bg-primary/10 text-primary' : 'hover:bg-blush'}`
-  const testMode = (config.stripe.ready && config.stripe.test) || (config.paypal.ready && config.paypal.test)
-
   return (
     <div className="min-h-screen">
-      {testMode && (
-        <div className="bg-ink px-4 py-2 text-center text-xs font-medium text-white">A payment method is in TEST mode. Test transactions are not real payments.</div>
-      )}
       <header className={`sticky top-0 z-30 border-b backdrop-blur-xl transition-shadow ${scrolled ? 'border-line bg-white/90 shadow-lg shadow-black/5' : 'border-transparent bg-white/80'}`}>
         <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-2 px-4">
           <Logo />
