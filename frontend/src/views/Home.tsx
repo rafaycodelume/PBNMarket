@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@/lib/router'
 import { motion } from 'framer-motion'
-import { ArrowRight, ShoppingBag, Plus, Check } from 'lucide-react'
+import { ArrowRight, ShoppingBag, Plus, Check, Layers3, Grid2X2, CircleDollarSign, Clock3 } from 'lucide-react'
 import { PACKAGES, formatUSD, priceOrder } from '@/lib/catalog'
 import { categories } from '../lib/categories'
 import HeroGraphic from '../components/HeroGraphic'
@@ -62,9 +62,22 @@ export default function Home() {
       </section>
 
       <section aria-label="At a glance" className="bg-ink text-white">
-        <dl className="mx-auto grid max-w-site grid-cols-2 gap-6 px-4 py-8 md:grid-cols-4 md:gap-8 md:py-12">
-          {[[String(PACKAGES.length), 'Packages'], [String(categories.length), 'Categories'], ['$1', 'Starting price per link'], ['3–7', 'Days listed turnaround']].map(([v, l]) => (
-            <div key={l} className="flex flex-col-reverse text-center"><dt className="mt-1 text-sm text-white/65">{l}</dt><dd className="text-4xl font-bold md:text-5xl">{v}</dd></div>
+        <dl className="mx-auto grid max-w-site grid-cols-2 px-4 py-7 sm:py-9 lg:grid-cols-4 lg:py-10">
+          {[
+            [String(PACKAGES.length), 'Packages available', Layers3],
+            [String(categories.length), 'Service categories', Grid2X2],
+            ['$1', 'Starting price per link', CircleDollarSign],
+            ['1–3', 'Days delivery time', Clock3],
+          ].map(([value, label, Icon], index) => (
+            <div key={label as string} className={`group flex min-h-24 items-center justify-center gap-3 px-2 py-4 text-center transition-colors hover:bg-white/[0.035] sm:min-h-28 sm:gap-4 lg:px-5 ${index % 2 === 1 ? 'border-l border-white/10 lg:border-l-0' : ''} ${index > 1 ? 'border-t border-white/10 lg:border-t-0' : ''} ${index > 0 ? 'lg:border-l lg:border-white/10' : ''}`}>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-[#ff7777] transition-colors group-hover:bg-primary/20 sm:h-12 sm:w-12">
+                <Icon size={21} strokeWidth={1.8} />
+              </span>
+              <div className="text-left">
+                <dd className="text-3xl font-bold tracking-tight sm:text-4xl">{value as string}{index === 3 && <span className="ml-1 text-xl text-white/60">days</span>}</dd>
+                <dt className="mt-0.5 text-xs leading-snug text-white/60 sm:text-sm">{label as string}</dt>
+              </div>
+            </div>
           ))}
         </dl>
       </section>
