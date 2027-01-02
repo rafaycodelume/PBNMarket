@@ -47,7 +47,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium shadow-sm"><img src="/logo.png" alt="" className="h-5 w-5" />PBN and SEO link services</p>
             <h1 className="mt-6 text-[2.75rem] leading-[1.06] font-bold sm:text-5xl md:text-7xl xl:text-8xl">Authority links.<br /><span className="bg-gradient-to-r from-primary to-[#ff6a3d] bg-clip-text text-transparent">Clear pricing.</span></h1>
-            <p className="mt-4 max-w-xl text-base text-muted sm:mt-6 sm:text-lg md:text-xl">PBN posts, editorial guest posts, .ID and EDU placements, with listed turnaround and a live total before you pay.</p>
+            <p className="mt-4 max-w-xl text-base text-muted sm:mt-6 sm:text-lg md:text-xl">PBN posts, editorial guest posts, .ID, hidden link and EDU placements, with listed turnaround and a live total before you pay.</p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
               <Link to="/#packages" className="btn bg-primary px-8 py-3.5 text-white shadow-lg shadow-primary/30 hover:bg-primary-dark">View packages <ArrowRight size={18} /></Link>
               <Link to="/#process" className="btn border border-line bg-white px-7 hover:border-ink">How it works</Link>

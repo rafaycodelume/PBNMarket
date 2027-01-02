@@ -20,6 +20,7 @@ export const looks = {
   outreach: { icon: Newspaper, tint: 'from-[#fff1e8]', color: '#e8590c' },
   pbn: { icon: Link2, tint: 'from-[#e8f7ee]', color: '#0a7d3f' },
   id: { icon: IndonesiaFlag, tint: 'from-[#ffecee]', color: '#d6000f' },
+  hidden: { icon: Link2, tint: 'from-[#fff0e8]', color: '#c2410c' },
   edu: { icon: GraduationCap, tint: 'from-[#eaf1ff]', color: '#2563eb' },
   bundle: { icon: Layers, tint: 'from-[#f1edff]', color: '#6d45d9' },
 }
@@ -52,7 +53,7 @@ export default function PackageCard({ pack, wide = false }: { pack: Pack; wide?:
   const add = () => setItem({ id: pack.id, tier: tierId, qty })
   const featured = !!pack.ordered
   const { icon: Icon, tint, color } = looks[pack.group]
-  const indonesian = pack.group === 'id'
+  const indonesian = pack.group === 'id' || pack.group === 'hidden'
   // .ID and PBN cards have solid category-coloured headers
   const solid = indonesian ? 'from-[#e70011] to-[#a3000b]' : pack.group === 'pbn' ? 'from-[#0a8a45] to-[#05572b]' : ''
   const onDark = featured || Boolean(solid) // white header text

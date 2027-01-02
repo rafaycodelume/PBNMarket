@@ -1,6 +1,6 @@
 export interface Tier { id: string; label: string; cents: number }
 export interface Pack {
-  id: string; group: 'outreach' | 'pbn' | 'id' | 'edu' | 'bundle'; badge: string; ordered: string; name: string; type: string
+  id: string; group: 'outreach' | 'pbn' | 'id' | 'hidden' | 'edu' | 'bundle'; badge: string; ordered: string; name: string; type: string
   metric: string; price: number; unit: 'post' | 'link'; tlds: string; days: string; features: string[]
   quantities: number[]; defaultQty: number; tiers?: Tier[]
 }
